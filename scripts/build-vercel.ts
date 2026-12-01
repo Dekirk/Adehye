@@ -25,6 +25,7 @@ writeFileSync(out + '/config.json', JSON.stringify({
     { src: '/food/(.*)', headers: { 'cache-control': 'public, max-age=86400' }, continue: true },
     { src: '/(sw\\.js|index\\.html)?', headers: { 'cache-control': 'no-cache' }, continue: true },
     { src: server, dest: '/index' },
+    { src: '^/$', dest: '/index.html' },
     { handle: 'filesystem' },
     { src: '/(.*)', dest: '/index.html' },
   ],
